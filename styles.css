@@ -1,0 +1,62 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-container {
+    position: relative;
+    text-align: center;
+    width: 400px;
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.gallery-container img {
+    width: 100%;
+    object-fit: cover;
+    vertical-align: middle;
+    transition: 0.2s;
+}
+
+.gallery-container img:hover {
+    filter: brightness(70%);
+    transform: scale(1.05);
+}
+
+.content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    background-color: rgba(15, 15, 15, 0.8);
+    transition: 0.2s;
+    transform: scale(1.10);
+    box-sizing: border-box;
+}
+
+.gallery-container:hover .content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.title {
+    width: 100%;
+    position: absolute;
+    /* distance of title content below edge of image  */
+    bottom: -160px;
+    padding: 15px 30px;
+    transition: 0.5s;
+    color: #fff;
+    box-sizing: border-box;
+    text-align: justify;
+    text-align-last: center;
+}
+
+.gallery-container:hover .title {
+    /* how far title content travels up height of image */
+    bottom: 20%
+}
